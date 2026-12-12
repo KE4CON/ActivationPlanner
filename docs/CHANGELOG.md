@@ -8,7 +8,7 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
-### Automatic checks on every change (PR #N)
+### Automatic checks on every change (PR #5)
 
 - Every proposed change is now built and tested on Windows, macOS and Linux before it can be merged, and
   any compiler warning stops it. (The program already built without warnings, and none of its packages has
