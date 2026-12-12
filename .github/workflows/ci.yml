@@ -1,0 +1,40 @@
+# Build and test every pull request and every push to main on Windows, macOS and Linux
+# (KE4CON Engineering Standard, QA.md: zero warnings and all tests green on all three).
+# The VOACAP/NEC2++ engines are not compiled here; the tests run on the built-in sample models.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    env:
+      AVALONIA_TELEMETRY_OPTOUT: 1
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore ActivationPlanner.slnx
+
+      - name: Build (warnings are errors)
+        run: dotnet build ActivationPlanner.slnx -c Release --no-restore -warnaserror -v minimal
+
+      - name: Test
+        run: dotnet test ActivationPlanner.slnx -c Release --no-build -v minimal
