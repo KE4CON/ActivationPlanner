@@ -9,12 +9,12 @@ Status: ☑ fixed (name the regression test) · ◐ partial · ☐ open · ⏸ w
 
 | Hook | This project |
 |---|---|
-| **Languages / stack** | |
-| **Build command** | |
-| **Test command** | |
-| **Coverage command** | |
-| **Static analysis / lint** | |
-| **Run / launch the app** | |
+| **Languages / stack** | C# / .NET 10, Avalonia 12.1.1, CommunityToolkit.Mvvm, QuestPDF, Ab4d.SharpEngine (3D); VOACAP + NEC2++ engines (native, optional) |
+| **Build command** | `dotnet build ActivationPlanner.slnx -c Release -warnaserror` |
+| **Test command** | `dotnet test ActivationPlanner.slnx -c Release` (249 tests, 2026-12-12) |
+| **Coverage command** | `dotnet test --collect:"XPlat Code Coverage"` (coverlet is referenced) |
+| **Static analysis / lint** | .NET analyzers in the build (warnings are errors in CI) |
+| **Run / launch the app** | `dotnet run --project ActivationPlanner.UI` |
 | **Input-parsing surfaces** (fuzz targets, M3) | |
 | **Reference oracle** (M2) | |
 | **Concurrency hot spots** (M5) | |
@@ -45,6 +45,16 @@ Scope: <what was covered — and any cap on it>.
 ---
 
 ## Sessions
+
+### 2026-12-12 — Pass 2 step 1: CI, warnings, packages (M0 build)
+Scope: build with warnings as errors, package vulnerability audit, the three test projects on Linux. Not
+covered: Windows/macOS before CI, the VOACAP/NEC2++ engines (not compiled in CI; tests use the sample
+models), the docs pipeline, the Help menu, screenshots, the release workflow.
+- ☑ No build-and-test CI (only the release and standard-version workflows). — `.github/workflows/ci.yml`:
+  Windows, macOS and Linux, warnings as errors, every test. The build already had 0 warnings; `dotnet list
+  package --vulnerable` found nothing; 249 tests pass.
+- ☑ Third-party licenses checked (P16): QuestPDF (Community license) and Ab4d.SharpEngine (free open-source
+  license tied to this public repository) are recorded in CLAUDE.md with where each is set.
 
 ### 2026-12-12 — Registered under the standard 1.2.2 (Pass 1; tier: Full, provisional)
 Registration only: `standards/`, the CLAUDE.md import, this ledger, the changelog and the version check. Not covered: everything else.

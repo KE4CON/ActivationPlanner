@@ -8,6 +8,13 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
+### Automatic checks on every change (PR #5)
+
+- Every proposed change is now built and tested on Windows, macOS and Linux before it can be merged, and
+  any compiler warning stops it. (The program already built without warnings, and none of its packages has
+  a known security problem.)
+- The engineering standard copy is updated to 1.3.2.
+
 ### Adopted the KE4CON Engineering Standard 1.2.2 — registration (Pass 1)
 
 This project now follows the KE4CON Engineering Standard: a copy is in `standards/`, CLAUDE.md imports its one-page summary, and a weekly check warns when the copy falls behind. Nothing in the project's code or documents changed. The adoption audit (comparing the project with every part of the standard and fixing the gaps) follows in later pull requests; its findings go in `docs/internal/audit/FINDINGS.md`.
