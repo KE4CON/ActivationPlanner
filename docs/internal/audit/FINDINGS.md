@@ -5,6 +5,17 @@ Every audit and test session, newest first, and what happened to each finding.
 
 Status: ☑ fixed (name the regression test) · ◐ partial · ☐ open · ⏸ won't-fix (give the reason).
 
+## Adoption audit — KE4CON Engineering Standard v1.5.0 (2026-12-19)
+
+Reviewed 7c9d30c48d against Engineering-Standards 6dca62e482 (Full). Confirmed the Claude import, version workflow, Git attributes, ignore file and change log. The applicable standard documents matched upstream. This review covers repository setup. Product behavior remains unverified.
+
+- ☐ Principles and audit trail. Record an independent source, relevant decision and observed result for the scenario below.
+- ☐ Documentation. Verify the guide rebuild and drift check or document the equivalent process. No docs/build_all.py was found. Check recovery steps against the current guide.
+- ☐ QA and workflow. Confirm all three platform jobs on this revision.
+- ☐ Distribution. Verify release evidence for applicable targets, including signing where required. Record any inapplicable gates with reasons.
+- ☐ .NET. Check framework and package pins, cancellation and UI dispatch against STACK-DOTNET.md for applicable code.
+- ☐ P17. Reopen a field activation offline, change location and verify the original assignments survive a save and restart. Record first use, repeat use and recovery by supported platform, including elapsed time, errors, prompts and help needed.
+
 ## Audit hooks — fill in once, keep current
 
 | Hook | This project |
@@ -63,3 +74,7 @@ models), the docs pipeline, the Help menu, screenshots, the release workflow.
 ### 2026-12-12 — Registered under the standard 1.2.2 (Pass 1; tier: Full, provisional)
 Registration only: `standards/`, the CLAUDE.md import, this ledger, the changelog and the version check. Not covered: everything else.
 - ☐ Adoption audit (Pass 2): compare the project with each document in `standards/`, fill in the audit hooks above, record each gap here.
+
+## 2026-12-19 | P17 review pending
+
+Resume a saved field activation and change the operating location offline without losing the plan. Record assistance needed and results before claiming verification.

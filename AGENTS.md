@@ -1,0 +1,13 @@
+# Codex project instructions
+
+## Shared emergency operations doctrine
+
+Read CLAUDE.md and standards/ESSENTIALS.md at session start. Apply P17 in standards/PRINCIPLES.md. Keep frequent tasks consistent across supported platforms. Guide setup and recovery without commands or operating system expertise. Preserve safety checks. Record test evidence and gaps for the next assistant.
+
+Proposed operator check. Resume a saved field activation and change the operating location offline without losing the plan.
+
+## KE4CON engineering foundation
+
+Read CLAUDE.md and standards/ESSENTIALS.md at session start. Apply the Full tier defined in standards/ADOPTION.md to every change. Use standards/VERSION for the pinned version. Follow all principles, QA gates, audit records, development workflow, documentation and distribution rules. Apply STACK-DOTNET.md to .NET work.
+
+Check the active phase and prior decisions first. Keep verified evidence separate from assumptions. Review docs/internal/audit/FINDINGS.md and update it with test results and remaining gaps. Keep docs/CHANGELOG.md current. For operator workflows include the P17 recovery check. Preserve stricter project rules. Sync upstream changes through scripts/sync_standard.py from Engineering-Standards.
